@@ -1,7 +1,7 @@
-fd9022f13edd8e344a65fb7cdd204b65 *DESCRIPTION
+69215b58beb956090f90cba469f988e7 *DESCRIPTION
 36ffbdc334a21cd853e470e3e24d66ee *LICENSE
 c6703f7da4ffa5d9f54d99493e79f77b *NAMESPACE
-c5c14d9a5da744f67574856082e72094 *NEWS.md
+51cc1a7d78c923beb023deaa31e211f6 *NEWS.md
 d79b0a6b99cd2e8dedd6be5fdcbff6fd *R/aaa.R
 4de4301fba6886d7c0b34e9c28b7ba0f *R/convert.R
 af620b522689e4c4db1794149c933844 *R/engine.R
@@ -25,10 +25,10 @@ bfe25abc04f9a7ef573cc0a20620e800 *cleanup
 b5eb13093b39491a372a440500f7dffd *configure
 81b6fa22c0a59e34788f08d207932bd5 *configure.win
 7da0fa52c43ce69cf264c5dd7a0c43c3 *inst/doc/engine.R
-206312aac81587f9308c4412fa3ccce5 *inst/doc/engine.html
+994b030710a7d14ab7ba1f0e2f23b9a2 *inst/doc/engine.html
 96035901f85e6420f79e49b9711e22fd *inst/doc/engine.qmd
 a381ff20236a70704c120416d3255cfc *inst/doc/ggsql.R
-03fe33bc72bdc8252de62ed41d75d767 *inst/doc/ggsql.html
+fb933bc9e5f1498b9d48d4c2483c755a *inst/doc/ggsql.html
 df9bb4d03d925a89178edefbc57e3b36 *inst/doc/ggsql.qmd
 a03685576dc28fd34200dac4e2f173a5 *inst/ggsql.xml
 a563f7d5cf1cdf5023aa7588b8ce32a3 *inst/htmlwidgets/ggsql_vega.css
@@ -60,12 +60,13 @@ f878a4753f3672fecb57cc594e47e0a8 *man/vegalite_writer.Rd
 cc2734a38023da003ae62a7d26c6c4ac *src/Makevars.win.in
 2195cd9b6b56149c6cbec71530e7606c *src/entrypoint.c
 bf398f7766d160f773ac45d0462e2d27 *src/ggsql-win.def
-b654289a1d0e06427170d656c99999d7 *src/rust/Cargo.lock
-7f0a5c2d9113f269a22ace765c6e5b14 *src/rust/Cargo.toml
+69afe8072b7d8c9219c41bf0f344dd27 *src/rust/Cargo.lock
+abdcef5c5d989bfaeb04900fd3c6e1e8 *src/rust/Cargo.toml
 dfe1c7f54d41c7bb95d1045830e0e6b0 *src/rust/build-env-win.sh
 4ab12e45c1ae448f6726911774eb5e9d *src/rust/figure/-1.png
 b7397ccac5f62c5dbafbf35125f6da7d *src/rust/src/lib.rs
 d4c7febd30951f7fbd584476dbb2dd70 *src/rust/vendor-config.toml
+bd50480014ee2ac89a1e0cd880db778e *src/rust/vendor.tar.xz.sha256
 419d1595af8f508f93b15ee441eb2fb4 *tests/testthat.R
 c417c4844a29b1f722d24b0bd1c68b5f *tests/testthat/_snaps/engine.md
 b1735c64fc4be175bddeb9ab22f3a7b6 *tests/testthat/figure/-1.png
@@ -75,7 +76,7 @@ e9c95631711865ad28f2fdf025bb1925 *tests/testthat/test-reader.R
 e744061d2b93f6b88e7a97e5c25b4e77 *tests/testthat/test-spec.R
 28852d3ff6e1c38bd12a77a649dded35 *tests/testthat/test-validate.R
 bfce319b203706b5ead3a397ea0505a4 *tests/testthat/test-writer.R
-27b2784cad5d046142ef49747a9cbf66 *tools/config.R
+ff117ac6fd869e66cb849fd18b2e523b *tools/config.R
 85191d8668e60058e2949c67d5fbd2a3 *tools/msrv.R
 5e9698f72496b948546f5d7daf33875d *tools/vendor.R
 96035901f85e6420f79e49b9711e22fd *vignettes/engine.qmd
