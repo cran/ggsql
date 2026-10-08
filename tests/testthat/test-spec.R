@@ -86,11 +86,13 @@ test_that("ggsql_widget returns an htmlwidget", {
     reader,
     "SELECT * FROM cars VISUALISE mpg AS x, disp AS y DRAW point"
   )
-  json <- ggsql:::ggsql_render(ggsql:::vegalite_writer(), spec)
-  widget <- ggsql:::ggsql_widget(json)
+  widget <- ggsql_widget(spec)
   expect_s3_class(widget, "htmlwidget")
-  expect_s3_class(widget, "ggsql_vega")
-  expect_true(!is.null(widget$x$spec))
+  expect_s3_class(widget, "ggsql_hep")
+  expect_true(!is.null(widget$x$hep))
+  # Payload is base64-encoded .hep bytes
+  expect_true(nchar(widget$x$hep) > 0)
+  expect_type(jsonlite::base64_dec(widget$x$hep), "raw")
 })
 
 test_that("ggsql_widget renders with a custom element root", {
@@ -100,11 +102,22 @@ test_that("ggsql_widget renders with a custom element root", {
     reader,
     "SELECT * FROM cars VISUALISE mpg AS x, disp AS y DRAW point"
   )
-  json <- ggsql:::ggsql_render(ggsql:::vegalite_writer(), spec)
-  widget <- ggsql:::ggsql_widget(json, width = "225px", height = "360px")
+  widget <- ggsql_widget(
+    spec,
+    width = "225px",
+    height = "360px"
+  )
   html <- htmltools::as.tags(widget, standalone = FALSE)
 
-  expect_match(as.character(html), "<ggsql-vega", fixed = TRUE)
+  expect_match(as.character(html), "<ggsql-hep", fixed = TRUE)
   expect_match(as.character(html), "width:225px", fixed = TRUE)
   expect_match(as.character(html), "height:360px", fixed = TRUE)
+})
+
+test_that("ggsql_widget validates the spec input", {
+  expect_error(
+    ggsql_widget("not-a-spec"),
+    "must be a Spec/R6 object",
+    fixed = TRUE
+  )
 })

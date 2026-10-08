@@ -1,17 +1,29 @@
-#' @noRd
-ggsql_widget <- function(
-  spec_json,
-  width = NULL,
-  height = NULL
-) {
+#' Create a ggsql htmlwidget
+#'
+#' Create a `ggsql_hep` htmlwidget from a spec. The spec is rendered to a
+#' `.hep` plot document server-side and displayed in the browser with the
+#' hephaestus SVG renderer compiled to WebAssembly, which re-lays out the
+#' plot as its container changes size.
+#'
+#' @param spec A `Spec` object returned by [ggsql_execute()].
+#' @param width,height Optional widget dimensions passed to
+#'   [htmlwidgets::createWidget()].
+#'
+#' @return An `htmlwidget` with class `ggsql_hep`.
+#'
+#' @export
+ggsql_widget <- function(spec, width = NULL, height = NULL) {
+  check_r6(spec, "Spec")
+
   widget <- htmlwidgets::createWidget(
-    name = "ggsql_vega",
+    name = "ggsql_hep",
     x = list(
-      spec = jsonlite::parse_json(spec_json)
+      hep = jsonlite::base64_enc(ggsql_to_hep(spec))
     ),
     width = width,
     height = height,
     sizingPolicy = htmlwidgets::sizingPolicy(
+      padding = 0,
       viewer.fill = TRUE,
       browser.fill = TRUE,
       knitr.figure = TRUE,
@@ -22,53 +34,30 @@ ggsql_widget <- function(
   )
   widget$dependencies <- c(
     widget$dependencies,
-    vega_dependencies(),
-    widget_dependencies()
+    hephaestus_dependencies()
   )
   widget
 }
 
-vega_dependencies <- function() {
+hephaestus_dependencies <- function() {
   list(
+    # hephaestus-assets.js carries the wasm binary and fonts as embedded
+    # payloads (globalThis.ggsqlHepAssets), so the widget needs no
+    # runtime asset URLs and works in self-contained documents. htmltools
+    # deduplicates the dependency, so the payload ships once per document.
     htmltools::htmlDependency(
-      name = "vega",
-      version = vega_version,
-      src = "htmlwidgets/lib/vega",
+      name = "hephaestus-svg",
+      version = hep_version,
+      src = "htmlwidgets/lib/hephaestus-svg",
       package = "ggsql",
-      script = "vega.min.js"
-    ),
-    htmltools::htmlDependency(
-      name = "vega-lite",
-      version = vega_lite_version,
-      src = "htmlwidgets/lib/vega-lite",
-      package = "ggsql",
-      script = "vega-lite.min.js"
-    ),
-    htmltools::htmlDependency(
-      name = "vega-embed",
-      version = vega_embed_version,
-      src = "htmlwidgets/lib/vega-embed",
-      package = "ggsql",
-      script = "vega-embed.min.js"
-    )
-  )
-}
-
-widget_dependencies <- function() {
-  list(
-    htmltools::htmlDependency(
-      name = "ggsql-vega-styles",
-      version = utils::packageVersion("ggsql"),
-      src = "htmlwidgets",
-      package = "ggsql",
-      stylesheet = "ggsql_vega.css",
-      all_files = FALSE
+      script = "hephaestus-assets.js",
+      stylesheet = "ggsql_hep.css"
     )
   )
 }
 
 #' @noRd
-widget_html.ggsql_vega <- function(
+widget_html.ggsql_hep <- function(
   name,
   package,
   id,
@@ -78,7 +67,7 @@ widget_html.ggsql_vega <- function(
   ...
 ) {
   htmltools::tag(
-    "ggsql-vega",
+    "ggsql-hep",
     list(
       id = id,
       style = paste0("display:block;", style),
